@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ko Tetsoe</title>
+<meta name="description" content="Developer of My Schedule and Discord Server Setup.">
+<link rel="icon" href="avatar.png">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--lav:#B096D8;--pink:#E29DEB;--ink:#5E2233;--cream:#FFF2F0;--white:#F9F6FC;--ease:cubic-bezier(.16,1,.3,1)}
+html{background:var(--lav)}
+body{color:var(--ink);font:600 16px/1.6 Nunito,system-ui,sans-serif;text-align:center}
+main{max-width:420px;margin:0 auto;padding:52px 20px 32px}
+header>*{animation:in 1.2s var(--ease) backwards}
+header>:nth-child(2){animation-delay:.15s}header>:nth-child(3){animation-delay:.28s}
+@keyframes in{from{opacity:0;transform:translateY(16px)}}
+.who{position:relative;width:184px;margin:0 auto}
+.avatar{display:block;width:184px;height:184px;border-radius:50%;border:4px solid var(--ink);box-shadow:0 0 0 8px var(--cream),0 0 0 11px var(--ink);animation:breathe 5s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.025) translateY(-3px)}}
+.z{position:absolute;right:-6px;top:14px;font:700 20px 'Space Grotesk',system-ui,sans-serif;color:var(--cream);-webkit-text-stroke:4px var(--ink);paint-order:stroke fill;opacity:0;animation:z 4.5s ease-in-out infinite}
+.z:nth-of-type(2){font-size:25px;animation-delay:1.5s}
+.z:nth-of-type(3){font-size:31px;animation-delay:3s}
+@keyframes z{0%{opacity:0;transform:translate(0,8px) scale(.6)}30%,60%{opacity:1}100%{opacity:0;transform:translate(34px,-46px) rotate(12deg)}}
+h1,h2{font-family:'Space Grotesk',system-ui,sans-serif;line-height:1.2}
+h1{font-size:2.5rem;margin-top:30px}
+h2{font-size:1.45rem;margin-bottom:4px}
+.tag{font-weight:800;margin-top:4px}
+section{margin-top:22px;padding:24px 20px 28px;border-radius:28px;background:var(--cream);border:3px solid var(--ink)}
+.btn,nav a{display:block;border:3px solid var(--ink);color:var(--ink);font-weight:800;text-decoration:none;box-shadow:0 5px 0 var(--ink);transition:transform .4s var(--ease),box-shadow .4s var(--ease),background-color .4s ease;-webkit-tap-highlight-color:transparent}
+.btn{margin-top:18px;padding:14px 20px;border-radius:999px;font-size:1.08rem}
+.primary{background:var(--pink)}.ghost{background:var(--white)}
+nav{display:flex;gap:10px}
+nav a{flex:1;padding:11px 4px;border-radius:999px;background:var(--white)}
+@media(hover:hover){.btn:hover,nav a:hover{transform:translateY(-3px);box-shadow:0 8px 0 var(--ink)}.ghost:hover,nav a:hover{background:var(--pink)}}
+.btn:active,nav a:active{transform:translateY(4px) scale(.98);box-shadow:0 1px 0 var(--ink);transition-duration:.1s}
+a:focus-visible{outline:3px solid var(--white);outline-offset:4px}
+footer{margin-top:30px;font-size:.85rem}
+.js .rv{opacity:0;transform:translateY(32px)}
+.rv{transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.js .rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+.label{display:inline-block;background:var(--ink);color:var(--cream);font-size:.72rem;font-weight:800;letter-spacing:.18em;padding:3px 14px;border-radius:99px;margin-bottom:8px}
+.lang{position:relative;display:flex;width:128px;margin:0 auto 34px;padding:3px;border:3px solid var(--ink);border-radius:99px;background:var(--cream)}
+.lang::before{content:"";position:absolute;top:3px;bottom:3px;left:3px;width:58px;border-radius:99px;background:var(--ink);transition:transform .5s var(--ease)}
+.lang.id::before{transform:translateX(58px)}
+.lang button{position:relative;width:58px;padding:5px 0;border:0;background:none;color:var(--ink);font:800 .85rem Nunito,system-ui,sans-serif;cursor:pointer;transition:color .4s;-webkit-tap-highlight-color:transparent}
+.lang button[aria-pressed="true"]{color:var(--cream)}
+[data-id]{transition:opacity .45s ease var(--n),translate .55s var(--ease) var(--n),filter .45s ease var(--n)}
+.swap [data-id]{opacity:0;translate:0 -14px;filter:blur(6px);transition:opacity .25s ease,translate .25s ease,filter .25s ease}
+.enter [data-id]{opacity:0;translate:0 14px;filter:blur(6px);transition:none}
+.btn[data-id]{transition:opacity .45s ease var(--n),translate .55s var(--ease) var(--n),filter .45s ease var(--n),transform .4s var(--ease),box-shadow .4s var(--ease),background-color .4s}
+.swap .btn[data-id]{transition:opacity .25s,translate .25s,filter .25s}
+.enter .btn[data-id]{transition:none}
+.shot{display:block;width:100%;height:auto;margin-top:18px;border:3px solid var(--ink);border-radius:18px}
+.shot{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:9;display:flex;overflow:auto;padding:16px;background:rgba(46,14,28,.93);opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s}
+.lb.open{opacity:1;visibility:visible}
+.lb img{margin:auto;max-width:100%;max-height:100%;border-radius:12px;cursor:zoom-in;transform:scale(.92);transition:transform .45s var(--ease)}
+.lb.open img{transform:none}
+.lb.big img{max-width:none;max-height:none;width:260%;cursor:zoom-out}
+.lb button{position:fixed;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:3px solid var(--ink);background:var(--cream);color:var(--ink);font:800 22px/1 Nunito,system-ui,sans-serif;cursor:pointer}
+@media(min-width:900px){
+main{max-width:1000px;display:grid;grid-template-columns:360px minmax(0,1fr);column-gap:40px;align-items:start;padding-top:44px}
+.side{position:sticky;top:24px}
+.col:not(.side)>section:first-child{margin-top:0}
+footer{grid-column:1/-1}
+.shot[src="discord.jpg"]{max-width:420px;margin-left:auto;margin-right:auto}
+}
+@media(min-width:900px){main{padding-top:20px}.side{top:16px;height:calc(100vh - 36px);display:flex;flex-direction:column;justify-content:center}.side>*{width:100%;flex:none}.side .lang{margin-bottom:22px}.side .who,.side .avatar{width:160px;height:160px}.side .who{margin:0 auto}.side .lang{width:128px;margin-inline:auto}.side h1{margin-top:20px;font-size:2.1rem}.side section{margin-top:14px;padding:14px 16px 18px}.side section p:not(.label){font-size:.9rem;line-height:1.5}.side .label{margin-bottom:10px!important}}
+@media(min-width:900px) and (max-height:740px){.side{position:static;height:auto}}
+@media(min-width:1100px){
+main{max-width:1280px;grid-template-columns:460px minmax(0,1fr);column-gap:32px;padding-inline:24px}
+.side .who,.side .avatar{width:min(200px,24vh);height:min(200px,24vh)}
+.side h1{font-size:2.8rem}
+.side section{padding:18px 24px 22px}
+.side section p:not(.label){font-size:1rem}
+.side .tag{font-size:1.05rem}
+.side nav a{padding:13px 4px}
+}
+</style>
+</head>
+<body>
+<main>
+<div class="col side">
+<div class="lang" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="id" aria-pressed="false">ID</button></div>
+<header>
+<div class="who">
+<img class="avatar" src="avatar.png" alt="Ko Tetsoe profile picture" width="184" height="184">
+<span class="z" aria-hidden="true">z</span><span class="z" aria-hidden="true">z</span><span class="z" aria-hidden="true">z</span>
+</div>
+<h1>KO TETSOE</h1>
+<p class="tag" data-id="Developer My Schedule &amp; Jasa Setup Server Discord">Developer of My Schedule &amp; Discord Server Setup</p>
+</header>
+<section class="rv">
+<p data-id="Hai, aku Tetsoe, developer My Schedule, aplikasi simpel dan praktis untuk membantu streamer dan kreator konten menyusun jadwal mingguan. Aku juga membuka jasa setup server Discord, dengan fokus pada susunan yang rapi dan mudah dikelola.">Hi, I'm Tetsoe, the developer of My Schedule, a simple and practical app that helps streamers and content creators design weekly schedules. I also offer Discord server setup services, with a focus on clean organization and easy management.</p>
+</section>
+</div>
+<div class="col">
+<section class="rv">
+<p class="label" data-id="PROYEK">PROJECT</p>
+<h2>My Schedule</h2>
+<p data-id="Susun jadwal mingguanmu, simpel dan praktis.">Design your weekly schedule, simply and practically.</p>
+<img class="shot" src="schedule.jpg" width="1600" height="900" loading="lazy" alt="A weekly stream schedule made with My Schedule">
+<a class="btn primary" href="https://my1schedule.netlify.app/" target="_blank" rel="noopener" data-id="Buka Versi Web">Open Web App</a>
+<a class="btn ghost" href="https://github.com/tetsoe/MySchedule/releases/latest" target="_blank" rel="noopener" data-id="Unduh APK Android">Download Android APK</a>
+</section>
+<section class="rv">
+<p class="label" data-id="JASA">SERVICE</p>
+<h2>Discord Server Setup</h2>
+<p data-id="Channel, role, permission, dan bot. Bayar seikhlasnya, revisi tanpa batas.">Channels, roles, permissions, and bots. Pay what you want, unlimited revisions.</p>
+<img class="shot" src="discord.jpg" width="908" height="856" loading="lazy" alt="Channel list of a Discord server set up by Ko Tetsoe">
+<a class="btn primary" href="https://kotet.netlify.app/" target="_blank" rel="noopener" data-id="Lihat Jasa Discord">View Discord Services</a>
+</section>
+<section class="rv">
+<p class="label" style="margin-bottom:14px" data-id="KONTAK">CONNECT</p>
+<nav>
+<a href="https://youtube.com/@ko_tetsoe" target="_blank" rel="noopener">YouTube</a>
+<a href="https://x.com/Ko_Tetsoe" target="_blank" rel="noopener">X</a>
+<a href="https://discord.com/users/467675821671448577" target="_blank" rel="noopener">Discord</a>
+</nav>
+</section>
+</div>
+<footer>&copy; Ko Tetsoe</footer>
+</main>
+<div class="lb" role="dialog" aria-modal="true" aria-label="Image preview"><button type="button" aria-label="Close">&times;</button><img src="avatar.png" alt=""></div>
+<script>
+(()=>{const lb=document.querySelector('.lb'),big=lb.querySelector('img'),x=lb.querySelector('button');let from;
+const close=()=>{lb.classList.remove('open');document.body.style.overflow='';if(from)from.focus({preventScroll:true})};
+document.querySelectorAll('.shot').forEach(s=>{s.tabIndex=0;s.setAttribute('role','button');
+const open=()=>{from=s;big.src=s.src;big.alt=s.alt;lb.classList.remove('big');lb.classList.add('open');document.body.style.overflow='hidden';setTimeout(()=>x.focus(),60)};
+s.onclick=open;s.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}}});
+big.onclick=()=>{lb.classList.toggle('big');lb.scrollTo(0,0)};
+x.onclick=close;lb.onclick=e=>{if(e.target===lb)close()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('open'))close()});})();
+</script>
+<script>
+(()=>{const nav=document.querySelector('nav').closest('section'),side=document.querySelector('.side'),main=nav.parentElement,pc=matchMedia('(min-width:900px)');
+const place=()=>(pc.matches?side:main).append(nav);place();pc.addEventListener('change',place);})();
+</script>
+<script>
+(()=>{const box=document.querySelector('.lang'),els=[...document.querySelectorAll('[data-id]')];
+els.forEach((e,i)=>{e.dataset.en=e.textContent;e.style.setProperty('--n',(i*.05)+'s')});
+let cur='en',timer;
+function set(l,fade){cur=l;box.classList.toggle('id',l==='id');box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+const paint=()=>{els.forEach(e=>e.textContent=e.dataset[cur]);document.documentElement.lang=cur};
+clearTimeout(timer);const c=document.body.classList;c.remove('enter');
+if(fade){c.add('swap');timer=setTimeout(()=>{paint();c.add('enter');c.remove('swap');document.body.offsetWidth;c.remove('enter')},260)}else{c.remove('swap');paint()}
+try{localStorage.setItem('lang',l)}catch(e){}}
+box.querySelectorAll('button').forEach(b=>b.onclick=()=>set(b.dataset.l,true));
+let saved;try{saved=localStorage.getItem('lang')}catch(e){}
+if(saved==='id')set('id');})();
+if('IntersectionObserver' in window){
+document.documentElement.classList.add('js');
+const io=new IntersectionObserver(es=>es.filter(e=>e.isIntersecting).forEach((e,i)=>{e.target.style.transitionDelay=(.35+i*.15)+'s';e.target.classList.add('on');io.unobserve(e.target)}),{threshold:.1});
+document.querySelectorAll('.rv').forEach(s=>io.observe(s));
+}
+</script>
+</body>
+</html>
